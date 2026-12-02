@@ -567,6 +567,8 @@ section { position: relative; }
 }
 .benefit--wide { grid-column: span 2; }
 .benefit {
+  position: relative;
+  overflow: hidden;
   background: var(--ink);
   border: 1px solid rgba(244,241,232,.08);
   border-radius: 16px;
@@ -583,6 +585,49 @@ section { position: relative; }
   border-color: rgba(79,199,214,.4);
   box-shadow: 0 20px 44px -22px rgba(3,12,20,.9);
   transition-timing-function: var(--ease-rise);
+}
+
+/* ---------- card photography ----------
+   The club's own photographs sit behind each card. They are heavily scrimmed
+   rather than shown at full strength: the card has to read as a label first
+   and a picture second, or the grid stops being scannable. The scrim is
+   weighted to the foot of the card, which is where the title sits. */
+
+.benefit__photo {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  z-index: 0;
+}
+.benefit__photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.02);
+  transition: transform .7s var(--ease-settle);
+}
+.benefit__photo::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top,
+    rgba(7,24,38,.95) 0%,
+    rgba(7,24,38,.88) 38%,
+    rgba(7,24,38,.70) 72%,
+    rgba(7,24,38,.58) 100%);
+}
+/* the photograph leans in slightly on hover, under the same lift as the card */
+.benefit:hover .benefit__photo img {
+  transform: scale(1.07);
+  transition-timing-function: var(--ease-rise);
+}
+/* icon and title ride above the scrim */
+.benefit__icon,
+.benefit h3 { position: relative; z-index: 1; }
+
+@media (prefers-reduced-motion: reduce) {
+  .benefit__photo img,
+  .benefit:hover .benefit__photo img { transform: none; }
 }
 /* ---------- animated icons ----------
    Each icon draws itself on once when its card enters view, then carries one
