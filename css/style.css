@@ -1736,6 +1736,14 @@ section { position: relative; }
 /* ch is measured off the "0" glyph, so a measure tuned for English clamps
    Arabic far too early and strands single words on their own line. */
 [lang="ar"] .hero__headline { line-height: 1.25; max-width: 20ch; }
+/* on wide screens the deck sits beside the headline, so the Arabic measure
+   has to give way to it as well */
+@media (min-width: 1025px) {
+  [lang="ar"] .hero__headline {
+    font-size: clamp(2.4rem, 4.4vw, 4rem);
+    max-width: min(20ch, calc(100% - 14rem - min(23vw, 320px)));
+  }
+}
 [lang="ar"] h2 { max-width: 24ch; }
 
 /* every tracked or slanted run on the page, reset for Arabic */
@@ -1794,7 +1802,8 @@ section { position: relative; }
 [dir="rtl"] .club__facts li { padding-left: 0; padding-right: 1.1rem; }
 [dir="rtl"] .club__facts li::before { left: auto; right: 0; }
 
-[dir="rtl"] .captains__inner { border-left: 0; border-right: 2px solid var(--current); }
+[dir="rtl"] .captains__inner { text-align: right; }
+[dir="rtl"] .captains__lead { border-left: 0; border-right: 2px solid var(--current); }
 [dir="rtl"] .captains__lead .eyebrow,
 [dir="rtl"] .captains__body,
 [dir="rtl"] .captains__lead blockquote p { padding-left: 0; padding-right: 1.5rem; }
